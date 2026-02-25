@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scurtături Adobe – Photoshop / Lightroom / Premiere Pro</title>
+<style>
+/* ============================================================
+   CSS VARIABLES — modifică culorile temei aici
+   ============================================================ */
+:root {
+  --bg:           #0f1117;
+  --bg2:          #161923;
+  --bg3:          #1e2433;
+  --bg4:          #252d40;
+  --border:       #2e3a52;
+  --border2:      #3d4e6b;
+  --text:         #e8ecf4;
+  --text2:        #9aabc4;
+  --text3:        #6b7d99;
+  --accent-ps:    #31a8ff;
+  --accent-lr:    #4bc7b3;
+  --accent-pr:    #9b6cfb;
+  --accent-all:   #f0a030;
+  --gold:         #f5c542;
+  --green:        #3ecf7a;
+  --red:          #f05060;
+  --orange:       #f0a030;
+  --key-bg:       #1e2433;
+  --key-border:   #3d4e6b;
+  --key-shadow:   #0a0d14;
+  --radius:       10px;
+  --radius-sm:    6px;
+  --radius-lg:    16px;
+  --shadow:       0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg:    0 8px 40px rgba(0,0,0,0.6);
+  --tr:           0.18s ease;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:-apple-system,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text3)}
+
+/* ============================================================ HEADER */
+#header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(15,17,23,0.96);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:0 20px;
+}
+.header-top{display:flex;align-items:center;gap:12px;padding:12px 0 9px;flex-wrap:wrap}
+.header-title{font-size:1.05rem;font-weight:700;color:var(--text);white-space:nowrap}
+.header-title span{color:var(--accent-all)}
+.header-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+
+/* Search */
+.search-wrap{position:relative;flex:1;min-width:160px;max-width:320px}
+.search-wrap .si{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none;font-size:13px}
+#search-input{
+  width:100%;background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:8px 12px 8px 32px;
+  color:var(--text);font-size:0.88rem;outline:none;
+  transition:border-color var(--tr);
+}
+#search-input:focus{border-color:var(--accent-all)}
+#search-input::placeholder{color:var(--text3)}
+
+/* App tabs */
+.app-tabs{display:flex;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:3px;gap:2px}
+.app-tab{padding:5px 11px;border-radius:var(--radius-sm);border:none;background:transparent;color:var(--text2);font-size:0.8rem;font-weight:600;transition:all var(--tr);white-space:nowrap}
+.app-tab:hover{color:var(--text);background:var(--bg4)}
+.app-tab.active{color:#fff}
+.app-tab[data-app="all"].active{background:var(--accent-all);color:#000}
+.app-tab[data-app="photoshop"].active{background:var(--accent-ps);color:#000}
+.app-tab[data-app="lightroom"].active{background:var(--accent-lr);color:#000}
+.app-tab[data-app="premiere"].active{background:var(--accent-pr)}
+
+/* Platform toggle */
+.plat-toggle{display:flex;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:3px;gap:2px}
+.plat-btn{padding:5px 9px;border-radius:var(--radius-sm);border:none;background:transparent;color:var(--text2);font-size:0.8rem;font-weight:600;transition:all var(--tr);white-space:nowrap}
+.plat-btn:hover{color:var(--text);background:var(--bg4)}
+.plat-btn.active{background:var(--bg4);color:var(--text)}
+
+/* Nav */
+.nav-pages{display:flex;gap:2px;padding:7px 0;border-top:1px solid var(--border);overflow-x:auto}
+.nav-btn{padding:6px 13px;border-radius:var(--radius-sm);border:none;background:transparent;color:var(--text2);font-size:0.84rem;font-weight:500;transition:all var(--tr);white-space:nowrap;display:flex;align-items:center;gap:5px}
+.nav-btn:hover{color:var(--text);background:var(--bg3)}
+.nav-btn.active{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
+.btn-print{padding:5px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:0.8rem;font-weight:600;transition:all var(--tr);margin-left:auto}
+.btn-print:hover{color:var(--text);background:var(--bg4)}
+
+/* ============================================================ LAYOUT */
+#app{display:flex;min-height:calc(100vh - 130px)}
+
+/* Sidebar */
+#sidebar{width:210px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);padding:14px 10px;position:sticky;top:130px;height:calc(100vh - 130px);overflow-y:auto}
+#sidebar h3{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--text3);padding:0 6px;margin-bottom:7px}
+.cat-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:6px 9px;border-radius:var(--radius-sm);border:none;background:transparent;color:var(--text2);font-size:0.84rem;text-align:left;transition:all var(--tr)}
+.cat-btn:hover{color:var(--text);background:var(--bg3)}
+.cat-btn.active{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
+.cat-count{font-size:0.73rem;color:var(--text3);background:var(--bg3);padding:1px 6px;border-radius:10px}
+.cat-btn.active .cat-count{background:var(--bg4);color:var(--text2)}
+
+/* Main */
+#main{flex:1;min-width:0;padding:18px 22px 60px}
+
+/* ============================================================ PAGES */
+.page{display:none}
+.page.active{display:block;animation:fadeIn 0.22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================ TABLE */
+.results-info{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.results-count{font-size:0.83rem;color:var(--text3)}
+.results-count strong{color:var(--text2)}
+.shortcuts-table{width:100%;border-collapse:collapse;font-size:0.87rem}
+.shortcuts-table thead tr{background:var(--bg3);border-bottom:1px solid var(--border2)}
+.shortcuts-table th{padding:9px 13px;text-align:left;font-weight:600;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);white-space:nowrap}
+.shortcuts-table tbody tr{border-bottom:1px solid var(--border);transition:background var(--tr)}
+.shortcuts-table tbody tr:hover{background:var(--bg2)}
+.shortcuts-table td{padding:9px 13px;vertical-align:middle}
+
+/* App badge */
+.app-badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:0.7rem;font-weight:700;letter-spacing:0.3px;white-space:nowrap}
+.app-badge.ps{background:rgba(49,168,255,0.14);color:var(--accent-ps)}
+.app-badge.lr{background:rgba(75,199,179,0.14);color:var(--accent-lr)}
+.app-badge.pr{background:rgba(155,108,251,0.14);color:var(--accent-pr)}
+
+/* Category chip */
+.cat-chip{display:inline-block;padding:2px 7px;border-radius:4px;font-size:0.73rem;background:var(--bg3);color:var(--text2);border:1px solid var(--border);white-space:nowrap}
+
+/* Command */
+.cmd-name{font-weight:600;color:var(--text);display:block;margin-bottom:2px}
+.cmd-explain{font-size:0.8rem;color:var(--text2);line-height:1.45}
+.unverified{display:inline-block;font-size:0.68rem;background:rgba(240,160,48,0.14);color:var(--orange);border:1px solid rgba(240,160,48,0.3);padding:1px 5px;border-radius:3px;margin-left:5px;vertical-align:middle}
+
+/* KEYCAP */
+.keys{display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+.key{display:inline-flex;align-items:center;justify-content:center;background:var(--key-bg);border:1px solid var(--key-border);border-bottom:3px solid var(--key-shadow);border-radius:5px;padding:2px 6px;font-size:0.76rem;font-family:'Cascadia Code','Fira Code',Consolas,monospace;color:var(--text);white-space:nowrap;line-height:1.3;box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);min-width:20px;text-align:center}
+.key-plus{color:var(--text3);font-size:0.68rem;padding:0 1px}
+
+/* Fav */
+.fav-btn{background:none;border:none;font-size:0.95rem;color:var(--text3);transition:all var(--tr);padding:3px 5px;border-radius:var(--radius-sm)}
+.fav-btn:hover{color:var(--gold);background:rgba(245,197,66,0.1)}
+.fav-btn.active{color:var(--gold)}
+
+/* Empty state */
+.empty-state{text-align:center;padding:55px 20px;color:var(--text3)}
+.empty-state .icon{font-size:2.8rem;margin-bottom:11px}
+
+/* ============================================================ FLASHCARDS */
+.fc-controls{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.fc-stats{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+.fc-stat{display:flex;align-items:center;gap:6px;font-size:0.84rem}
+.fc-stat .dot{width:9px;height:9px;border-radius:50%}
+.fc-stat.knew .dot{background:var(--green)}
+.fc-stat.dontknow .dot{background:var(--red)}
+.fc-stat.remaining .dot{background:var(--text3)}
+.fc-pbar{height:4px;background:var(--bg3);border-radius:2px;margin-bottom:26px;overflow:hidden}
+.fc-pbar-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--accent-lr));border-radius:2px;transition:width 0.4s ease}
+
+.fc-wrap{perspective:1200px;max-width:580px;margin:0 auto}
+.flashcard{position:relative;width:100%;padding-top:56%;cursor:pointer}
+.flashcard-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 0.48s cubic-bezier(0.4,0,0.2,1);border-radius:var(--radius-lg)}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius-lg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}
+.fc-front{background:linear-gradient(135deg,var(--bg3),var(--bg4));border:1px solid var(--border2);box-shadow:var(--shadow-lg)}
+.fc-back{background:linear-gradient(135deg,var(--bg4),#1a2035);border:1px solid var(--border2);box-shadow:var(--shadow-lg);transform:rotateY(180deg)}
+.fc-cmd{font-size:1.45rem;font-weight:700;color:var(--text);margin:8px 0 5px}
+.fc-cat{font-size:0.83rem;color:var(--text3);margin-bottom:10px}
+.fc-hint{font-size:0.76rem;color:var(--text3);margin-top:14px}
+.fc-explain{font-size:0.92rem;color:var(--text2);margin:14px 0;line-height:1.55;max-width:380px}
+.fc-btns{display:flex;gap:11px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.fc-btn{padding:10px 26px;border-radius:var(--radius);border:none;font-size:0.9rem;font-weight:700;transition:all var(--tr);display:flex;align-items:center;gap:7px}
+.fc-btn-knew{background:rgba(62,207,122,0.14);color:var(--green);border:1px solid rgba(62,207,122,0.3)}
+.fc-btn-knew:hover{background:rgba(62,207,122,0.24);transform:translateY(-2px)}
+.fc-btn-dontknow{background:rgba(240,80,96,0.14);color:var(--red);border:1px solid rgba(240,80,96,0.3)}
+.fc-btn-dontknow:hover{background:rgba(240,80,96,0.24);transform:translateY(-2px)}
+.fc-btn-reset{background:var(--bg3);color:var(--text2);border:1px solid var(--border)}
+.fc-btn-reset:hover{background:var(--bg4)}
+.fc-done{text-align:center;padding:55px 20px}
+.fc-done h2{font-size:1.7rem;margin-bottom:10px}
+.fc-done p{color:var(--text2);margin-bottom:18px}
+.fc-score-big{font-size:4rem;font-weight:800;color:var(--green);line-height:1;margin:14px 0}
+.keys-section{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.keys-row-labeled{display:flex;align-items:center;gap:6px}
+.keys-label-sm{font-size:0.68rem;color:var(--text3);min-width:34px;text-align:right;flex-shrink:0}
+
+/* ============================================================ QUIZ */
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px}
+.quiz-progress{font-size:0.83rem;color:var(--text3)}
+.quiz-progress strong{color:var(--text2)}
+.quiz-score-disp{font-size:0.83rem;font-weight:700;color:var(--green)}
+.quiz-bar{height:4px;background:var(--bg3);border-radius:2px;margin-bottom:26px;overflow:hidden}
+.quiz-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent-pr),var(--accent-ps));border-radius:2px;transition:width 0.4s ease}
+.quiz-q-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;margin-bottom:18px;box-shadow:var(--shadow)}
+.quiz-q-label{font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:9px;display:flex;gap:10px;align-items:center}
+.quiz-q-text{font-size:1.08rem;font-weight:600;color:var(--text);margin-bottom:20px;line-height:1.45}
+.quiz-options{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{display:flex;align-items:center;gap:11px;padding:11px 15px;background:var(--bg3);border:2px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:all var(--tr);text-align:left;font-size:0.88rem;color:var(--text2)}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent-ps);color:var(--text);background:rgba(49,168,255,0.05)}
+.quiz-opt .opt-letter{width:25px;height:25px;border-radius:50%;background:var(--bg4);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:0.76rem;font-weight:700;flex-shrink:0;transition:all var(--tr)}
+.quiz-opt.correct{border-color:var(--green);background:rgba(62,207,122,0.08);color:var(--green)}
+.quiz-opt.correct .opt-letter{background:var(--green);color:#000;border-color:var(--green)}
+.quiz-opt.wrong{border-color:var(--red);background:rgba(240,80,96,0.08);color:var(--red)}
+.quiz-opt.wrong .opt-letter{background:var(--red);color:#fff;border-color:var(--red)}
+.quiz-opt:disabled{cursor:default}
+.quiz-feedback{display:none;padding:11px 15px;border-radius:var(--radius-sm);font-size:0.87rem;line-height:1.5;margin-top:11px}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:rgba(62,207,122,0.1);border-left:3px solid var(--green);color:var(--green)}
+.quiz-feedback.bad{background:rgba(240,80,96,0.1);border-left:3px solid var(--red);color:#f8a0a8}
+.quiz-next-btn{display:none;margin-top:13px}
+.quiz-next-btn.show{display:inline-flex}
+.quiz-result{display:none;text-align:center;padding:38px 20px}
+.quiz-result.show{display:block}
+.quiz-result h2{font-size:1.6rem;margin-bottom:8px}
+.qr-score{font-size:4.5rem;font-weight:800;line-height:1;margin:14px 0}
+.qr-sub{font-size:1rem;color:var(--text2);margin-bottom:22px}
+.quiz-answers{margin-top:26px;text-align:left}
+.quiz-answers h3{font-size:0.95rem;color:var(--text2);margin-bottom:12px}
+.qa-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 15px;margin-bottom:9px;border-left:4px solid transparent}
+.qa-item.ok{border-left-color:var(--green)}
+.qa-item.bad{border-left-color:var(--red)}
+.qa-q{font-weight:600;margin-bottom:4px;font-size:0.88rem}
+.qa-ans{font-size:0.82rem;color:var(--text2)}
+.qa-ans span{color:var(--green);font-weight:600}
+
+/* ============================================================ FAVORITES */
+.favs-empty{text-align:center;padding:55px 20px;color:var(--text3)}
+.favs-empty .icon{font-size:2.8rem;margin-bottom:11px}
+
+/* ============================================================ BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:0.83rem;font-weight:600;transition:all var(--tr);cursor:pointer}
+.btn:hover{border-color:var(--border2);color:var(--text);background:var(--bg4)}
+.btn:focus{outline:2px solid var(--accent-all);outline-offset:2px}
+.btn.primary{background:var(--accent-all);color:#000;border-color:var(--accent-all)}
+.btn.primary:hover{background:#e09020}
+.btn.danger{background:rgba(240,80,96,0.1);color:var(--red);border-color:rgba(240,80,96,0.3)}
+.btn.danger:hover{background:rgba(240,80,96,0.2)}
+
+/* ============================================================ FOOTER */
+footer{border-top:1px solid var(--border);padding:14px 22px;text-align:center;font-size:0.78rem;color:var(--text3)}
+
+/* ============================================================ PRINT */
+@media print{
+  #header,#sidebar,footer,.fav-btn,.btn-print{display:none!important}
+  #app{display:block}
+  #main{padding:0}
+  .shortcuts-table{font-size:9pt}
+  .shortcuts-table tbody tr{break-inside:avoid}
+  .key{border:1px solid #999;background:#f0f0f0;color:#000;border-bottom:2px solid #666}
+  body{background:#fff;color:#000;font-size:9pt}
+  .page{display:block!important}
+  #page-learn,#page-quiz,#page-favs{display:none!important}
+  .app-badge.ps,.app-badge.lr,.app-badge.pr{border:1px solid #999;background:#eee;color:#000}
+  .cat-chip{background:#eee;color:#333;border:1px solid #ccc}
+  .cmd-explain{color:#444}
+}
+
+/* ============================================================ RESPONSIVE */
+@media(max-width:900px){
+  #sidebar{display:none}
+  #main{padding:12px 10px 55px}
+}
+@media(max-width:620px){
+  .header-top{gap:7px}
+  .app-tab,.plat-btn{padding:4px 7px;font-size:0.76rem}
+  .shortcuts-table{font-size:0.78rem}
+  .shortcuts-table th,.shortcuts-table td{padding:7px 7px}
+  .col-cat{display:none}
+  .fc-cmd{font-size:1.15rem}
+  .flashcard-face{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<!-- ░░░░░░░░░░░░░░░ HEADER ░░░░░░░░░░░░░░░ -->
+<div id="header">
+  <div class="header-top">
+    <div class="header-title">⌨️ Scurtături <span>Adobe</span></div>
+    <div class="header-controls">
+      <div class="search-wrap">
+        <span class="si">🔍</span>
+        <input type="text" id="search-input" placeholder="Caută comandă, tastă, explicație…" aria-label="Caută scurtătură" autocomplete="off">
+      </div>
+      <div class="app-tabs" role="tablist" aria-label="Selectează aplicația">
+        <button class="app-tab active" data-app="all"       role="tab" aria-selected="true">Toate</button>
+        <button class="app-tab"        data-app="photoshop" role="tab" aria-selected="false">Photoshop</button>
+        <button class="app-tab"        data-app="lightroom" role="tab" aria-selected="false">Lightroom</button>
+        <button class="app-tab"        data-app="premiere"  role="tab" aria-selected="false">Premiere</button>
+      </div>
+      <div class="plat-toggle" role="group" aria-label="Platformă">
+        <button class="plat-btn active" data-plat="both">Win+Mac</button>
+        <button class="plat-btn"        data-plat="win">Windows</button>
+        <button class="plat-btn"        data-plat="mac">macOS</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav-pages" aria-label="Navigare pagini">
+    <button class="nav-btn active" data-page="shortcuts">📋 Scurtături</button>
+    <button class="nav-btn"        data-page="learn">🃏 Flashcards</button>
+    <button class="nav-btn"        data-page="quiz">🎯 Quiz</button>
+    <button class="nav-btn"        data-page="favs">⭐ Favorite</button>
+    <button class="btn-print" onclick="window.print()" aria-label="Tipărește lista de scurtături">🖨️ Tipărește</button>
+  </nav>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░ APP ░░░░░░░░░░░░░░░ -->
+<div id="app">
+  <aside id="sidebar" aria-label="Filtrare după categorie">
+    <h3>Categorii</h3>
+    <div id="cat-list"></div>
+  </aside>
+  <main id="main">
+
+    <!-- PAGE: SHORTCUTS -->
+    <section id="page-shortcuts" class="page active" role="region" aria-label="Lista scurtăturilor">
+      <div class="results-info">
+        <span class="results-count" id="results-count"></span>
+        <button class="btn" id="btn-clear" style="display:none" onclick="clearFilters()">✕ Șterge filtrele</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="shortcuts-table" aria-label="Tabel scurtături Adobe">
+          <thead>
+            <tr>
+              <th>App</th>
+              <th class="col-cat">Categorie</th>
+              <th>Comandă &amp; Explicație</th>
+              <th id="th-win">Windows</th>
+              <th id="th-mac">macOS</th>
+              <th style="width:38px" aria-label="Favorite"></th>
+            </tr>
+          </thead>
+          <tbody id="shortcuts-body"></tbody>
+        </table>
+      </div>
+      <div id="empty-sc" class="empty-state" style="display:none">
+        <div class="icon">🔍</div>
+        <p>Nicio scurtătură nu corespunde filtrelor aplicate.</p>
+      </div>
+    </section>
+
+    <!-- PAGE: FLASHCARDS -->
+    <section id="page-learn" class="page" role="region" aria-label="Flashcards de învățare">
+      <div class="fc-controls">
+        <div class="fc-stats">
+          <div class="fc-stat knew"><div class="dot"></div><span id="fc-knew">0 știam</span></div>
+          <div class="fc-stat dontknow"><div class="dot"></div><span id="fc-dontknow">0 nu știam</span></div>
+          <div class="fc-stat remaining"><div class="dot"></div><span id="fc-rem">0 rămase</span></div>
+        </div>
+        <button class="fc-btn fc-btn-reset" onclick="resetFC()">↺ Resetează</button>
+      </div>
+      <div class="fc-pbar"><div class="fc-pbar-fill" id="fc-pfill"></div></div>
+      <div id="fc-active">
+        <div class="fc-wrap">
+          <div class="flashcard" id="flashcard" role="button" tabindex="0"
+            onclick="flipCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard()}"
+            aria-label="Card flashcard — apasă pentru a întoarce">
+            <div class="flashcard-inner">
+              <div class="flashcard-face fc-front">
+                <div id="fc-front-badge"></div>
+                <div class="fc-cmd" id="fc-front-cmd">—</div>
+                <div class="fc-cat" id="fc-front-cat">—</div>
+                <div class="fc-hint">Click / Enter pentru a vedea scurtătura</div>
+              </div>
+              <div class="flashcard-face fc-back">
+                <div id="fc-back-badge"></div>
+                <div class="keys-section" id="fc-back-keys"></div>
+                <div class="fc-explain" id="fc-back-explain">—</div>
+                <div class="fc-hint">← Nu știam &nbsp;|&nbsp; Știam →</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-btns">
+          <button class="fc-btn fc-btn-dontknow" onclick="fcAnswer(false)">✗ Nu știam</button>
+          <button class="fc-btn fc-btn-knew"     onclick="fcAnswer(true)" >✓ Știam</button>
+        </div>
+      </div>
+      <div id="fc-done" class="fc-done" style="display:none">
+        <div style="font-size:3rem;margin-bottom:10px">🎉</div>
+        <h2>Sesiune completă!</h2>
+        <div class="fc-score-big" id="fc-final"></div>
+        <p>Ai parcurs toate cardurile din deck.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">
+          <button class="fc-btn fc-btn-reset" onclick="resetFC()">↺ Repornește</button>
+          <button class="btn primary" onclick="navPage('quiz')">→ Testează-te la Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: QUIZ -->
+    <section id="page-quiz" class="page" role="region" aria-label="Quiz scurtături">
+      <div id="quiz-start">
+        <div style="text-align:center;padding:38px 20px">
+          <div style="font-size:2.8rem;margin-bottom:14px">🎯</div>
+          <h2 style="font-size:1.55rem;margin-bottom:9px">Quiz Scurtături Adobe</h2>
+          <p style="color:var(--text2);margin-bottom:22px;max-width:390px;margin-left:auto;margin-right:auto">
+            15 întrebări aleatoare din lista filtrată. Identifici scurtătura corectă pentru o comandă dată.
+          </p>
+          <button class="btn primary" style="font-size:0.98rem;padding:11px 30px" onclick="startQuiz()">Pornește quiz-ul →</button>
+        </div>
+      </div>
+      <div id="quiz-active" style="display:none">
+        <div class="quiz-header">
+          <div class="quiz-progress">Întrebarea <strong id="q-num">1</strong> / 15</div>
+          <div class="quiz-score-disp">Scor: <span id="q-score">0</span></div>
+        </div>
+        <div class="quiz-bar"><div class="quiz-bar-fill" id="quiz-bfill"></div></div>
+        <div class="quiz-q-card">
+          <div class="quiz-q-label">
+            <span id="q-app-badge"></span>
+            <span id="q-cat-lbl" style="color:var(--text3)"></span>
+          </div>
+          <div class="quiz-q-text" id="q-text"></div>
+          <div class="quiz-options" id="q-opts"></div>
+          <div class="quiz-feedback" id="q-fb"></div>
+          <button class="btn primary quiz-next-btn" id="quiz-next" onclick="nextQ()">Următoarea →</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <h2>Rezultat final</h2>
+        <div class="qr-score" id="qr-score"></div>
+        <div class="qr-sub" id="qr-sub"></div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn" onclick="startQuiz()">↺ Încearcă din nou</button>
+          <button class="btn primary" onclick="navPage('learn')">🃏 Exersează Flashcards</button>
+        </div>
+        <div class="quiz-answers" id="quiz-ans"></div>
+      </div>
+    </section>
+
+    <!-- PAGE: FAVORITES -->
+    <section id="page-favs" class="page" role="region" aria-label="Scurtături favorite">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+        <h2 style="font-size:1.05rem;font-weight:700">⭐ Favoritele mele</h2>
+        <button class="btn danger" onclick="clearFavs()" id="btn-clear-favs">Șterge toate</button>
+      </div>
+      <div id="favs-content"></div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p>⚠️ <strong>Notă:</strong> Scurtăturile pot varia în funcție de versiunea aplicației și de personalizări. Cele marcate „De verificat" nu au fost confirmate cu certitudine. | Aplicație educațională offline – fără dependințe externe.</p>
+</footer>
+
+<script>
+'use strict';
+/* ============================================================
+   DATA — Structura unui shortcut:
+   { cat, cmd, ro, win, mac, unverified? }
+   app și id sunt adăugate automat mai jos.
+   ============================================================ */
+
+/* ---- PHOTOSHOP (65+ shortcuts) ---- */
+const PS = [
+  // INSTRUMENTE
+  {cat:'Instrumente', cmd:'Move Tool',              ro:'Mută straturi și selecții. Ține Alt pentru duplicare rapidă.',                                                          win:'V',              mac:'V'},
+  {cat:'Instrumente', cmd:'Rectangular Marquee',    ro:'Selecție dreptunghiulară. Shift = adaugă, Alt = scade.',                                                                win:'M',              mac:'M'},
+  {cat:'Instrumente', cmd:'Elliptical Marquee',     ro:'Selecție eliptică. Ciclează cu Shift+M.',                                                                              win:'Shift+M',        mac:'Shift+M'},
+  {cat:'Instrumente', cmd:'Lasso Tool',             ro:'Selecție liberă mână. Ciclează cu L.',                                                                                 win:'L',              mac:'L'},
+  {cat:'Instrumente', cmd:'Polygonal Lasso',        ro:'Selecție poligonală – click pentru fiecare colț.',                                                                     win:'Shift+L',        mac:'Shift+L'},
+  {cat:'Instrumente', cmd:'Magnetic Lasso',         ro:'Se lipește de marginile cu contrast mare.',                                                                            win:'Shift+L',        mac:'Shift+L'},
+  {cat:'Instrumente', cmd:'Quick Selection Tool',   ro:'Selecție rapidă bazată pe culoare/textură. Trage pe zonă.',                                                            win:'W',              mac:'W'},
+  {cat:'Instrumente', cmd:'Magic Wand Tool',        ro:'Selectează zone de culoare uniformă cu un singur click.',                                                              win:'Shift+W',        mac:'Shift+W'},
+  {cat:'Instrumente', cmd:'Crop Tool',              ro:'Decupează imaginea. Enter pentru confirmare, Esc pentru anulare.',                                                     win:'C',              mac:'C'},
+  {cat:'Instrumente', cmd:'Eyedropper Tool',        ro:'Culege culoarea dintr-un pixel și o setează ca foreground.',                                                           win:'I',              mac:'I'},
+  {cat:'Instrumente', cmd:'Spot Healing Brush',     ro:'Repară imperfecțiuni cu un click. Detectează automat contextul.',                                                      win:'J',              mac:'J'},
+  {cat:'Instrumente', cmd:'Healing Brush',          ro:'Repară cu sursă definită (Alt+Click pentru setare sursă).',                                                           win:'Shift+J',        mac:'Shift+J'},
+  {cat:'Instrumente', cmd:'Patch Tool',             ro:'Selectezi o zonă și o tragi pe o textura de înlocuire.',                                                              win:'Shift+J',        mac:'Shift+J'},
+  {cat:'Instrumente', cmd:'Brush Tool',             ro:'Pensulă de pictare. [ / ] pentru dimensiune. { / } pentru duritate.',                                                 win:'B',              mac:'B'},
+  {cat:'Instrumente', cmd:'Clone Stamp Tool',       ro:'Clonează zonă. Alt+Click pentru sursa. Util pentru retușare.',                                                        win:'S',              mac:'S'},
+  {cat:'Instrumente', cmd:'History Brush',          ro:'Pictează din o stare salvată din panoul History.',                                                                     win:'Y',              mac:'Y'},
+  {cat:'Instrumente', cmd:'Eraser Tool',            ro:'Șterge pixeli. Pe Background: umple cu bg-color. Pe layer transparent.',                                              win:'E',              mac:'E'},
+  {cat:'Instrumente', cmd:'Gradient Tool',          ro:'Creează gradient liniar/radial/angular/reflectat/diamant.',                                                            win:'G',              mac:'G'},
+  {cat:'Instrumente', cmd:'Dodge Tool',             ro:'Luminează zone din imagine (expunere locală mai mare).',                                                               win:'O',              mac:'O'},
+  {cat:'Instrumente', cmd:'Burn Tool',              ro:'Întunecă zone din imagine (expunere locală mai mică). Shift+O.',                                                       win:'Shift+O',        mac:'Shift+O'},
+  {cat:'Instrumente', cmd:'Pen Tool',               ro:'Creează căi vectoriale cu control total. P schimbă între Pen și Freeform Pen.',                                       win:'P',              mac:'P'},
+  {cat:'Instrumente', cmd:'Horizontal Type Tool',   ro:'Adaugă text orizontal. T comută între text tipuri.',                                                                   win:'T',              mac:'T'},
+  {cat:'Instrumente', cmd:'Rectangle Tool',         ro:'Formă dreptunghiulară vectorială (shape layer).',                                                                      win:'U',              mac:'U'},
+  {cat:'Instrumente', cmd:'Hand Tool',              ro:'Navighezi în imagine. Temporar: ține Spacebar.',                                                                       win:'H',              mac:'H'},
+  {cat:'Instrumente', cmd:'Zoom Tool',              ro:'Mărire (Click). Micșorare (Alt+Click).',                                                                               win:'Z',              mac:'Z'},
+  {cat:'Instrumente', cmd:'Swap Foreground/Background', ro:'Interschimbă culoarea foreground cu cea background.',                                                             win:'X',              mac:'X'},
+  {cat:'Instrumente', cmd:'Default Colors (Black/White)', ro:'Resetează la negru foreground, alb background.',                                                               win:'D',              mac:'D'},
+  {cat:'Instrumente', cmd:'Increase Brush Size',    ro:'Mărește dimensiunea pensulei cu o treaptă.',                                                                           win:']',              mac:']'},
+  {cat:'Instrumente', cmd:'Decrease Brush Size',    ro:'Micșorează dimensiunea pensulei.',                                                                                     win:'[',              mac:'['},
+  // EDITARE
+  {cat:'Editare', cmd:'Undo/Redo (toggle)',          ro:'Ctrl+Z alternează între Undo și Redo în Photoshop.',                                                                  win:'Ctrl+Z',         mac:'Cmd+Z'},
+  {cat:'Editare', cmd:'Step Backward (History)',     ro:'Un pas înapoi în panoul History. Apasă repetat.',                                                                     win:'Ctrl+Alt+Z',     mac:'Cmd+Opt+Z'},
+  {cat:'Editare', cmd:'Step Forward (History)',      ro:'Un pas înainte în panoul History.',                                                                                   win:'Ctrl+Shift+Z',   mac:'Cmd+Shift+Z'},
+  {cat:'Editare', cmd:'Free Transform',              ro:'Scalare, rotire, deformare strat. Enter pentru confirmare.',                                                          win:'Ctrl+T',         mac:'Cmd+T'},
+  {cat:'Editare', cmd:'Cut',                         ro:'Decupează selecția în clipboard.',                                                                                    win:'Ctrl+X',         mac:'Cmd+X'},
+  {cat:'Editare', cmd:'Copy',                        ro:'Copiază selecția din stratul activ.',                                                                                 win:'Ctrl+C',         mac:'Cmd+C'},
+  {cat:'Editare', cmd:'Copy Merged',                 ro:'Copiază tot ce e vizibil în selecție (toate straturile).',                                                            win:'Ctrl+Shift+C',   mac:'Cmd+Shift+C'},
+  {cat:'Editare', cmd:'Paste',                       ro:'Lipește din clipboard pe un strat nou.',                                                                              win:'Ctrl+V',         mac:'Cmd+V'},
+  {cat:'Editare', cmd:'Paste in Place',              ro:'Lipește menținând poziția exactă din sursă.',                                                                         win:'Ctrl+Shift+V',   mac:'Cmd+Shift+V'},
+  {cat:'Editare', cmd:'Fill with Foreground Color',  ro:'Umple stratul/selecția cu culoarea foreground.',                                                                      win:'Alt+Backspace',  mac:'Opt+Del'},
+  {cat:'Editare', cmd:'Fill with Background Color',  ro:'Umple stratul/selecția cu culoarea background.',                                                                      win:'Ctrl+Backspace', mac:'Cmd+Del'},
+  {cat:'Editare', cmd:'Content-Aware Fill',          ro:'Completează automat selecția cu textură contextuală.',                                                                win:'Shift+Backspace',mac:'Shift+Del'},
+  // STRATURI
+  {cat:'Straturi', cmd:'New Layer',                  ro:'Creează un strat gol nou deasupra stratului curent.',                                                                 win:'Ctrl+Shift+N',   mac:'Cmd+Shift+N'},
+  {cat:'Straturi', cmd:'Duplicate Layer (to new)',   ro:'Dublează stratul activ într-un strat nou.',                                                                           win:'Ctrl+J',         mac:'Cmd+J'},
+  {cat:'Straturi', cmd:'Merge Down',                 ro:'Fuzionează stratul curent cu cel de dedesubt.',                                                                       win:'Ctrl+E',         mac:'Cmd+E'},
+  {cat:'Straturi', cmd:'Merge Visible',              ro:'Fuzionează toate straturile vizibile (cu ochiul activ).',                                                             win:'Ctrl+Shift+E',   mac:'Cmd+Shift+E'},
+  {cat:'Straturi', cmd:'Stamp Visible',              ro:'Creează strat nou cu toate straturile aplatizate, fără a le șterge.',                                                 win:'Ctrl+Alt+Shift+E', mac:'Cmd+Opt+Shift+E'},
+  {cat:'Straturi', cmd:'Group Layers',               ro:'Grupează straturile selectate într-un folder.',                                                                       win:'Ctrl+G',         mac:'Cmd+G'},
+  {cat:'Straturi', cmd:'Ungroup Layers',             ro:'Dezgrupează straturile din folderul selectat.',                                                                       win:'Ctrl+Shift+G',   mac:'Cmd+Shift+G'},
+  {cat:'Straturi', cmd:'Select All Layers',          ro:'Selectează toate straturile din panoul Layers.',                                                                      win:'Ctrl+Alt+A',     mac:'Cmd+Opt+A'},
+  {cat:'Straturi', cmd:'Move Layer Up',              ro:'Mută stratul curent în sus în stivă.',                                                                                win:'Ctrl+]',         mac:'Cmd+]'},
+  {cat:'Straturi', cmd:'Move Layer Down',            ro:'Mută stratul curent în jos în stivă.',                                                                                win:'Ctrl+[',         mac:'Cmd+['},
+  {cat:'Straturi', cmd:'Bring to Front',             ro:'Aduce stratul în fața tuturor celorlalte.',                                                                           win:'Ctrl+Shift+]',   mac:'Cmd+Shift+]'},
+  {cat:'Straturi', cmd:'Send to Back',               ro:'Trimite stratul în spatele tuturor celorlalte.',                                                                      win:'Ctrl+Shift+[',   mac:'Cmd+Shift+['},
+  // NAVIGARE & VIZUALIZARE
+  {cat:'Navigare', cmd:'Zoom In',                    ro:'Mărire. Ctrl/Cmd+= sau rotire scroll + Ctrl.',                                                                       win:'Ctrl++',         mac:'Cmd++'},
+  {cat:'Navigare', cmd:'Zoom Out',                   ro:'Micșorare.',                                                                                                         win:'Ctrl+-',         mac:'Cmd+-'},
+  {cat:'Navigare', cmd:'Fit on Screen',              ro:'Ajustează zoom-ul pentru a vedea toată imaginea.',                                                                    win:'Ctrl+0',         mac:'Cmd+0'},
+  {cat:'Navigare', cmd:'Actual Pixels (100%)',        ro:'Afișează imaginea la 100% (pixel perfect).',                                                                         win:'Ctrl+1',         mac:'Cmd+1'},
+  {cat:'Navigare', cmd:'Full Screen Toggle',         ro:'Comută modul de afișare: fereastra → fara meniu → ecran complet.',                                                   win:'F',              mac:'F'},
+  {cat:'Navigare', cmd:'Show/Hide Rulers',           ro:'Afișează/ascunde riglele din marginile documentului.',                                                                win:'Ctrl+R',         mac:'Cmd+R'},
+  {cat:'Navigare', cmd:'Show/Hide Guides',           ro:'Afișează/ascunde liniile de ghidaj.',                                                                                 win:'Ctrl+;',         mac:'Cmd+;'},
+  {cat:'Navigare', cmd:'Show/Hide Grid',             ro:'Afișează/ascunde grila de lucru.',                                                                                    win:"Ctrl+'",         mac:"Cmd+'"},
+  {cat:'Navigare', cmd:'Zoom to Selection',          ro:'Zoom la dimensiunea și poziția selecției curente.',                                                                    win:'Ctrl+Alt+0',     mac:'Cmd+Opt+0'},
+  // SELECȚII
+  {cat:'Selecții', cmd:'Select All',                 ro:'Selectează toți pixelii stratului curent.',                                                                           win:'Ctrl+A',         mac:'Cmd+A'},
+  {cat:'Selecții', cmd:'Deselect',                   ro:'Anulează selecția activă.',                                                                                           win:'Ctrl+D',         mac:'Cmd+D'},
+  {cat:'Selecții', cmd:'Reselect',                   ro:'Reface ultima selecție efectuată.',                                                                                    win:'Ctrl+Shift+D',   mac:'Cmd+Shift+D'},
+  {cat:'Selecții', cmd:'Inverse Selection',          ro:'Inversează: ce era selectat devine neselectat și invers.',                                                            win:'Ctrl+Shift+I',   mac:'Cmd+Shift+I'},
+  {cat:'Selecții', cmd:'Select and Mask (Refine)',   ro:'Deschide panoul Select and Mask pentru rafinare margini.',                                                            win:'Ctrl+Alt+R',     mac:'Cmd+Opt+R'},
+  {cat:'Selecții', cmd:'Feather Selection',          ro:'Estompare (blur) la marginile selecției pentru tranziții moi.',                                                       win:'Shift+F6',       mac:'Shift+F6'},
+  // AJUSTĂRI
+  {cat:'Ajustări', cmd:'Levels',                     ro:'Dialog Levels – ajustarea punctelor de negru, gri și alb.',                                                          win:'Ctrl+L',         mac:'Cmd+L'},
+  {cat:'Ajustări', cmd:'Curves',                     ro:'Dialog Curves – control precis al tonurilor pe canal.',                                                               win:'Ctrl+M',         mac:'Cmd+M'},
+  {cat:'Ajustări', cmd:'Hue/Saturation',             ro:'Ajustează nuanța, saturația și luminozitatea culorilor.',                                                             win:'Ctrl+U',         mac:'Cmd+U'},
+  {cat:'Ajustări', cmd:'Color Balance',              ro:'Echilibrul de culori pe umbre/midtonuri/lumini.',                                                                     win:'Ctrl+B',         mac:'Cmd+B'},
+  {cat:'Ajustări', cmd:'Desaturate',                 ro:'Transformă imaginea în nuanțe de gri păstrând modul de culoare.',                                                    win:'Ctrl+Shift+U',   mac:'Cmd+Shift+U'},
+  {cat:'Ajustări', cmd:'Auto Tone',                  ro:'Ajustare automată tonuri pe fiecare canal de culoare.',                                                               win:'Ctrl+Shift+L',   mac:'Cmd+Shift+L'},
+  {cat:'Ajustări', cmd:'Auto Contrast',              ro:'Ajustare automată contrast global (nu pe canal).',                                                                    win:'Ctrl+Alt+Shift+L', mac:'Cmd+Opt+Shift+L'},
+  {cat:'Ajustări', cmd:'Image Size',                 ro:'Dialog redimensionare imagine.',                                                                                      win:'Ctrl+Alt+I',     mac:'Cmd+Opt+I'},
+  {cat:'Ajustări', cmd:'Canvas Size',                ro:'Modifică dimensiunea pânzei fără scalare conținut.',                                                                  win:'Ctrl+Alt+C',     mac:'Cmd+Opt+C'},
+  // FIȘIERE
+  {cat:'Fișiere', cmd:'New Document',                ro:'Creează un document nou.',                                                                                            win:'Ctrl+N',         mac:'Cmd+N'},
+  {cat:'Fișiere', cmd:'Open',                        ro:'Deschide fișier de pe disc.',                                                                                         win:'Ctrl+O',         mac:'Cmd+O'},
+  {cat:'Fișiere', cmd:'Save',                        ro:'Salvează documentul curent (format .psd).',                                                                           win:'Ctrl+S',         mac:'Cmd+S'},
+  {cat:'Fișiere', cmd:'Save As',                     ro:'Salvează cu alt nume, locație sau format.',                                                                           win:'Ctrl+Shift+S',   mac:'Cmd+Shift+S'},
+  {cat:'Fișiere', cmd:'Export As',                   ro:'Exportă în PNG, JPG etc. cu opțiuni detaliate.',                                                                      win:'Ctrl+Alt+Shift+W', mac:'Cmd+Opt+Shift+W'},
+  {cat:'Fișiere', cmd:'Save for Web (Legacy)',       ro:'Dialog clasic de export optimizat pentru web.',                                                                       win:'Ctrl+Alt+Shift+S', mac:'Cmd+Opt+Shift+S'},
+  {cat:'Fișiere', cmd:'Print',                       ro:'Deschide dialogul de imprimare.',                                                                                     win:'Ctrl+P',         mac:'Cmd+P'},
+  {cat:'Fișiere', cmd:'Close Document',              ro:'Închide documentul curent.',                                                                                          win:'Ctrl+W',         mac:'Cmd+W'},
+  {cat:'Fișiere', cmd:'Quit Photoshop',              ro:'Închide aplicația Photoshop.',                                                                                        win:'Ctrl+Q',         mac:'Cmd+Q'},
+  // FILTRE
+  {cat:'Filtre', cmd:'Last Filter (Repeat)',         ro:'Reaplică ultimul filtru cu aceleași setări, fără dialog.',                                                            win:'Ctrl+F',         mac:'Cmd+F'},
+  {cat:'Filtre', cmd:'Last Filter (with Dialog)',    ro:'Reaplică ultimul filtru deschizând dialogul pentru ajustare.',                                                        win:'Ctrl+Alt+F',     mac:'Cmd+Opt+F'},
+];
+
+/* ---- LIGHTROOM (40+ shortcuts) ---- */
+const LR = [
+  // MODULE
+  {cat:'Module', cmd:'Library Module',              ro:'Comută la modulul Library pentru gestionarea colecțiilor și importul fotografiilor.',                                  win:'G',              mac:'G'},
+  {cat:'Module', cmd:'Develop Module',              ro:'Comută la modulul Develop pentru editare avansată a fotografiei.',                                                     win:'D',              mac:'D'},
+  {cat:'Module', cmd:'Map Module',                  ro:'Deschide modulul Map pentru localizare geografică.',                                                                   win:'M (din Library)', mac:'M (din Library)'},
+  {cat:'Module', cmd:'Book Module',                 ro:'Deschide modulul Book pentru creare album foto.',                                                                      win:'K (Ctrl+Alt+5)', mac:'K (Cmd+Opt+5)'},
+  {cat:'Module', cmd:'Slideshow Module',            ro:'Deschide modulul Slideshow.',                                                                                          win:'Ctrl+Alt+3',     mac:'Cmd+Opt+3'},
+  {cat:'Module', cmd:'Print Module',                ro:'Deschide modulul Print.',                                                                                              win:'Ctrl+Alt+4',     mac:'Cmd+Opt+4'},
+  {cat:'Module', cmd:'Web Module',                  ro:'Deschide modulul Web pentru galerii online.',                                                                          win:'Ctrl+Alt+6',     mac:'Cmd+Opt+6'},
+  // VIZUALIZARE (Library)
+  {cat:'Vizualizare', cmd:'Grid View',              ro:'Afișează galeria ca grilă de thumbnail-uri (Library).',                                                                win:'G',              mac:'G'},
+  {cat:'Vizualizare', cmd:'Loupe View',             ro:'Vizualizare mărită a unei singure fotografii.',                                                                        win:'E',              mac:'E'},
+  {cat:'Vizualizare', cmd:'Compare View',           ro:'Compară două fotografii alăturate.',                                                                                   win:'C',              mac:'C'},
+  {cat:'Vizualizare', cmd:'Survey View',            ro:'Afișează mai multe fotografii selectate simultan.',                                                                    win:'N',              mac:'N'},
+  {cat:'Vizualizare', cmd:'Zoom In / Out (Loupe)',  ro:'Mărire sau micșorare în modul Loupe.',                                                                                 win:'Z',              mac:'Z'},
+  {cat:'Vizualizare', cmd:'Full Screen Preview',    ro:'Previzualizare ecran complet fără panouri.',                                                                           win:'F',              mac:'F'},
+  {cat:'Vizualizare', cmd:'Before / After',         ro:'Comută între versiunea originală și cea editată în Develop.',                                                          win:'\\',             mac:'\\'},
+  {cat:'Vizualizare', cmd:'Lights Out (cycle)',     ro:'Întunecă progresiv tot ce e în afara fotografiei pentru focus.',                                                       win:'L',              mac:'L'},
+  {cat:'Vizualizare', cmd:'Show/Hide All Panels',   ro:'Afișează sau ascunde toate panourile laterale.',                                                                       win:'Tab',            mac:'Tab'},
+  {cat:'Vizualizare', cmd:'Show/Hide Side Panels',  ro:'Afișează/ascunde panourile laterale (stânga și dreapta).',                                                            win:'Shift+Tab',      mac:'Shift+Tab'},
+  // EDITARE DEVELOP
+  {cat:'Editare Develop', cmd:'Auto Tone',          ro:'Aplică ajustare automată a expunerii și tonurilor.',                                                                   win:'Ctrl+U',         mac:'Cmd+U'},
+  {cat:'Editare Develop', cmd:'Reset All Settings', ro:'Resetează toate ajustările din Develop la valorile implicite.',                                                       win:'Ctrl+Shift+R',   mac:'Cmd+Shift+R'},
+  {cat:'Editare Develop', cmd:'Copy Develop Settings', ro:'Copiază setările de editare pentru a le aplica pe alte fotografii.',                                               win:'Ctrl+Shift+C',   mac:'Cmd+Shift+C'},
+  {cat:'Editare Develop', cmd:'Paste Develop Settings', ro:'Aplică setările copiate pe fotografia curentă.',                                                                  win:'Ctrl+Shift+V',   mac:'Cmd+Shift+V'},
+  {cat:'Editare Develop', cmd:'Sync Settings',      ro:'Sincronizează setările de editare între fotografiile selectate.',                                                      win:'Ctrl+Shift+S',   mac:'Cmd+Shift+S'},
+  {cat:'Editare Develop', cmd:'Rotate Left 90°',    ro:'Rotație cu 90 de grade spre stânga.',                                                                                 win:'Ctrl+[',         mac:'Cmd+['},
+  {cat:'Editare Develop', cmd:'Rotate Right 90°',   ro:'Rotație cu 90 de grade spre dreapta.',                                                                                win:'Ctrl+]',         mac:'Cmd+]'},
+  {cat:'Editare Develop', cmd:'Crop Overlay',       ro:'Activează instrumentul de decupare în Develop.',                                                                      win:'R',              mac:'R'},
+  {cat:'Editare Develop', cmd:'Spot Removal Tool',  ro:'Activează instrumentul de eliminare pete/retuș.',                                                                     win:'Q',              mac:'Q'},
+  {cat:'Editare Develop', cmd:'Graduated Filter',   ro:'Filtu gradient liniar pentru ajustări locale (cerul etc.).',                                                          win:'M',              mac:'M'},
+  {cat:'Editare Develop', cmd:'Radial Filter',      ro:'Filtru radial (oval) pentru ajustări locale centrate.',                                                               win:'Shift+M',        mac:'Shift+M'},
+  {cat:'Editare Develop', cmd:'Adjustment Brush',   ro:'Pensulă locală – pictezi zona de ajustat.',                                                                           win:'K',              mac:'K'},
+  {cat:'Editare Develop', cmd:'Convert to B&W',     ro:'Convertește fotografia la alb-negru în Develop.',                                                                     win:'V',              mac:'V'},
+  {cat:'Editare Develop', cmd:'Undo',               ro:'Anulează ultima acțiune de editare.',                                                                                  win:'Ctrl+Z',         mac:'Cmd+Z'},
+  {cat:'Editare Develop', cmd:'Redo',               ro:'Reface acțiunea anulată.',                                                                                             win:'Ctrl+Y',         mac:'Cmd+Shift+Z'},
+  // CLASIFICARE
+  {cat:'Clasificare', cmd:'Flag as Pick',           ro:'Marchează fotografia cu steag alb (de păstrat).',                                                                     win:'P',              mac:'P'},
+  {cat:'Clasificare', cmd:'Flag as Rejected',       ro:'Marchează fotografia pentru ștergere (steag negru).',                                                                 win:'X',              mac:'X'},
+  {cat:'Clasificare', cmd:'Unflag',                 ro:'Elimină orice marcaj (steag) de pe fotografie.',                                                                      win:'U',              mac:'U'},
+  {cat:'Clasificare', cmd:'Rating 1–5 Stars',       ro:'Setează rating de la 1 la 5 stele (apasă cifra 1–5).',                                                                win:'1 – 5',          mac:'1 – 5'},
+  {cat:'Clasificare', cmd:'Remove Rating',          ro:'Elimină rating-ul de stele.',                                                                                          win:'0',              mac:'0'},
+  {cat:'Clasificare', cmd:'Color Label Red',        ro:'Aplică eticheta de culoare roșie.',                                                                                    win:'6',              mac:'6'},
+  {cat:'Clasificare', cmd:'Color Label Yellow',     ro:'Aplică eticheta galbenă.',                                                                                             win:'7',              mac:'7'},
+  {cat:'Clasificare', cmd:'Color Label Green',      ro:'Aplică eticheta verde.',                                                                                               win:'8',              mac:'8'},
+  {cat:'Clasificare', cmd:'Color Label Blue',       ro:'Aplică eticheta albastră.',                                                                                            win:'9',              mac:'9'},
+  {cat:'Clasificare', cmd:'Increase Rating',        ro:'Mărește rating-ul cu o stea.',                                                                                         win:']',              mac:']'},
+  {cat:'Clasificare', cmd:'Decrease Rating',        ro:'Micșorează rating-ul cu o stea.',                                                                                      win:'[',              mac:'['},
+  // NAVIGARE
+  {cat:'Navigare', cmd:'Next Photo',                ro:'Mergi la fotografia următoare din colecție.',                                                                          win:'→  sau  .',      mac:'→  sau  .'},
+  {cat:'Navigare', cmd:'Previous Photo',            ro:'Mergi la fotografia anterioară.',                                                                                      win:'←  sau  ,',      mac:'←  sau  ,'},
+  // FIȘIERE
+  {cat:'Fișiere', cmd:'Import Photos',              ro:'Deschide dialogul de import fotografii/video.',                                                                        win:'Ctrl+Shift+I',   mac:'Cmd+Shift+I'},
+  {cat:'Fișiere', cmd:'Export Photos',              ro:'Exportă fotografiile selectate.',                                                                                      win:'Ctrl+Shift+E',   mac:'Cmd+Shift+E'},
+  {cat:'Fișiere', cmd:'Export with Previous Settings', ro:'Exportă cu setările folosite anterior, fără dialog.',                                                             win:'Ctrl+Alt+Shift+E', mac:'Cmd+Opt+Shift+E'},
+  {cat:'Fișiere', cmd:'Delete Rejected Photos',     ro:'Șterge din catalog fotografiile marcate ca Rejected.',                                                                 win:'Ctrl+Backspace', mac:'Cmd+Del'},
+  {cat:'Fișiere', cmd:'Preferences',               ro:'Deschide fereastra de preferințe Lightroom.',                                                                          win:'Ctrl+,',         mac:'Cmd+,'},
+];
+
+/* ---- PREMIERE PRO (50+ shortcuts) ---- */
+const PR = [
+  // INSTRUMENTE
+  {cat:'Instrumente', cmd:'Selection Tool',         ro:'Selectezi și muți clipuri pe timeline. Tasta V.',                                                                     win:'V',              mac:'V'},
+  {cat:'Instrumente', cmd:'Track Select Forward',   ro:'Selectează toate clipurile de pe track de la cursorul curent spre dreapta.',                                          win:'A',              mac:'A'},
+  {cat:'Instrumente', cmd:'Track Select Backward',  ro:'Selectează clipurile de pe track spre stânga față de cursor.',                                                        win:'Shift+A',        mac:'Shift+A'},
+  {cat:'Instrumente', cmd:'Ripple Edit Tool',       ro:'Taierea/extinderea unui clip mișcă automat toate clipurile adiacente.',                                               win:'B',              mac:'B'},
+  {cat:'Instrumente', cmd:'Rolling Edit Tool',      ro:'Modifică punctul de editare dintre două clipuri adiacente simultan.',                                                  win:'N',              mac:'N'},
+  {cat:'Instrumente', cmd:'Rate Stretch Tool',      ro:'Modifică viteza/durata clipului prin drag pe margine.',                                                               win:'R',              mac:'R'},
+  {cat:'Instrumente', cmd:'Razor Tool',             ro:'Taie clipul la poziția click-ului pe timeline (razor blade).',                                                        win:'C',              mac:'C'},
+  {cat:'Instrumente', cmd:'Slip Tool',              ro:'Slip: mută conținutul intern al clipului fără a-i schimba poziția pe timeline.',                                      win:'Y',              mac:'Y'},
+  {cat:'Instrumente', cmd:'Slide Tool',             ro:'Slide: mută clipul și ajustează automat clipurile vecine.',                                                           win:'U',              mac:'U'},
+  {cat:'Instrumente', cmd:'Pen Tool',               ro:'Adaugă puncte de keyframe pe efecte, volum audio sau opacitate.',                                                     win:'P',              mac:'P'},
+  {cat:'Instrumente', cmd:'Hand Tool',              ro:'Navighezi pe timeline trăgând fără a muta clipuri.',                                                                   win:'H',              mac:'H'},
+  {cat:'Instrumente', cmd:'Zoom Tool',              ro:'Zoom pe timeline. Alt+Click pentru zoom out.',                                                                        win:'Z',              mac:'Z'},
+  // REDARE
+  {cat:'Redare', cmd:'Play / Pause',                ro:'Pornește sau oprește redarea de la poziția curentă a cursorului.',                                                     win:'Space',          mac:'Space'},
+  {cat:'Redare', cmd:'Play Forward (JKL system)',   ro:'L = redare normală. Apasă L de mai multe ori = viteză crescută înainte.',                                             win:'L',              mac:'L'},
+  {cat:'Redare', cmd:'Stop (JKL system)',           ro:'K = stop redare.',                                                                                                    win:'K',              mac:'K'},
+  {cat:'Redare', cmd:'Play Backward (JKL system)',  ro:'J = redare înapoi. Apasă J de mai multe ori = viteză crescută înapoi.',                                              win:'J',              mac:'J'},
+  {cat:'Redare', cmd:'Go to In Point',              ro:'Sare la punctul In marcat pe timeline.',                                                                              win:'Shift+I',        mac:'Shift+I'},
+  {cat:'Redare', cmd:'Go to Out Point',             ro:'Sare la punctul Out marcat pe timeline.',                                                                             win:'Shift+O',        mac:'Shift+O'},
+  {cat:'Redare', cmd:'Loop Playback',               ro:'Activează/dezactivează redarea în buclă (In → Out → In).',                                                            win:'Ctrl+L',         mac:'Cmd+L'},
+  {cat:'Redare', cmd:'Go to Next Edit Point',       ro:'Sare la următoarea tăietură (cut point) de pe timeline.',                                                             win:'↓  (Down)',       mac:'↓  (Down)'},
+  {cat:'Redare', cmd:'Go to Previous Edit Point',   ro:'Sare la tăietura anterioară.',                                                                                        win:'↑  (Up)',         mac:'↑  (Up)'},
+  {cat:'Redare', cmd:'Step Forward 1 Frame',        ro:'Avansează exact un cadru înainte.',                                                                                   win:'→',              mac:'→'},
+  {cat:'Redare', cmd:'Step Back 1 Frame',           ro:'Mergi un cadru înapoi.',                                                                                              win:'←',              mac:'←'},
+  {cat:'Redare', cmd:'Step Forward 5 Frames',       ro:'Avansează 5 cadre deodată.',                                                                                          win:'Shift+→',        mac:'Shift+→'},
+  {cat:'Redare', cmd:'Step Back 5 Frames',          ro:'Mergi 5 cadre înapoi deodată.',                                                                                       win:'Shift+←',        mac:'Shift+←'},
+  {cat:'Redare', cmd:'Go to Beginning of Sequence', ro:'Sare la frameul 0 al secvenței.',                                                                                    win:'Home',           mac:'Home'},
+  {cat:'Redare', cmd:'Go to End of Sequence',       ro:'Sare la ultimul cadru al secvenței.',                                                                                 win:'End',            mac:'End'},
+  // EDITARE TIMELINE
+  {cat:'Editare Timeline', cmd:'Set In Point',      ro:'Setează punctul de intrare In la poziția cursorului de timp.',                                                        win:'I',              mac:'I'},
+  {cat:'Editare Timeline', cmd:'Set Out Point',     ro:'Setează punctul de ieșire Out.',                                                                                      win:'O',              mac:'O'},
+  {cat:'Editare Timeline', cmd:'Clear In Point',    ro:'Elimină marcajul de In Point.',                                                                                       win:'Ctrl+Shift+I',   mac:'Cmd+Shift+I'},
+  {cat:'Editare Timeline', cmd:'Clear Out Point',   ro:'Elimină marcajul de Out Point.',                                                                                      win:'Ctrl+Shift+O',   mac:'Cmd+Shift+O'},
+  {cat:'Editare Timeline', cmd:'Lift',              ro:'Ridică zona In–Out de pe timeline lăsând un gol (gap).',                                                              win:'; (Semicolon)',   mac:'; (Semicolon)'},
+  {cat:'Editare Timeline', cmd:'Extract',           ro:'Extrage zona In–Out și împinge clipurile pentru a elimina golul.',                                                    win:"' (Apostrof)",    mac:"' (Apostrof)"},
+  {cat:'Editare Timeline', cmd:'Insert',            ro:'Inserează clipul din Source Monitor la cursor, împingând clipurile.',                                                 win:', (Virgulă)',     mac:','},
+  {cat:'Editare Timeline', cmd:'Overwrite',         ro:'Suprapune clipul din Source Monitor peste conținut existent.',                                                        win:'. (Punct)',       mac:'.'},
+  {cat:'Editare Timeline', cmd:'Ripple Delete',     ro:'Șterge clipul/golul selectat și trage clipurile pentru a elimina spațiu.',                                           win:'Shift+Del',      mac:'Shift+Del'},
+  {cat:'Editare Timeline', cmd:'Undo',              ro:'Anulează ultima acțiune.',                                                                                            win:'Ctrl+Z',         mac:'Cmd+Z'},
+  {cat:'Editare Timeline', cmd:'Redo',              ro:'Reface acțiunea anulată.',                                                                                            win:'Ctrl+Shift+Z',   mac:'Cmd+Shift+Z'},
+  {cat:'Editare Timeline', cmd:'Copy',              ro:'Copiază clipul selectat.',                                                                                            win:'Ctrl+C',         mac:'Cmd+C'},
+  {cat:'Editare Timeline', cmd:'Paste',             ro:'Lipește la poziția cursorului de timp.',                                                                               win:'Ctrl+V',         mac:'Cmd+V'},
+  {cat:'Editare Timeline', cmd:'Paste Insert',      ro:'Lipește și împinge clipurile existente la dreapta.',                                                                   win:'Ctrl+Shift+V',   mac:'Cmd+Shift+V'},
+  {cat:'Editare Timeline', cmd:'Add Edit (All Tracks)', ro:'Adaugă tăietură pe toate trackurile la poziția cursorului.',                                                     win:'Ctrl+K',         mac:'Cmd+K'},
+  {cat:'Editare Timeline', cmd:'Add Edit (Targeted)', ro:'Adaugă tăietură doar pe trackurile active/marcate.',                                                               win:'Ctrl+Shift+K',   mac:'Cmd+Shift+K'},
+  {cat:'Editare Timeline', cmd:'Select All',        ro:'Selectează toate clipurile de pe timeline.',                                                                          win:'Ctrl+A',         mac:'Cmd+A'},
+  {cat:'Editare Timeline', cmd:'Deselect All',      ro:'Deselectează toate clipurile.',                                                                                       win:'Ctrl+Shift+A',   mac:'Cmd+Shift+A'},
+  {cat:'Editare Timeline', cmd:'Trim In Left (-1f)',ro:'Scurtează punctul de intrare al clipului cu 1 cadru.',                                                                win:'Ctrl+←',         mac:'Cmd+←'},
+  {cat:'Editare Timeline', cmd:'Trim In Right (+1f)',ro:'Extinde punctul de intrare al clipului cu 1 cadru.',                                                                 win:'Ctrl+→',         mac:'Cmd+→'},
+  // NAVIGARE TIMELINE
+  {cat:'Navigare Timeline', cmd:'Zoom In Timeline', ro:'Mărește timeline-ul pentru mai mult detaliu temporal.',                                                               win:'= (Egal)',        mac:'= (Egal)'},
+  {cat:'Navigare Timeline', cmd:'Zoom Out Timeline',ro:'Micșorează timeline-ul pentru mai mult context.',                                                                     win:'- (Minus)',       mac:'- (Minus)'},
+  {cat:'Navigare Timeline', cmd:'Zoom to Sequence', ro:'Ajustează zoom-ul pentru a vedea toată secvența.',                                                                   win:'\\',             mac:'\\'},
+  {cat:'Navigare Timeline', cmd:'Scroll Left (Page)', ro:'Derulează timeline-ul cu o pagina spre stânga.',                                                                  win:'Page Up',         mac:'Page Up'},
+  {cat:'Navigare Timeline', cmd:'Scroll Right (Page)', ro:'Derulează timeline-ul cu o pagina spre dreapta.',                                                                 win:'Page Down',       mac:'Page Down'},
+  // TRACK-URI
+  {cat:'Track-uri', cmd:'Mute Track',               ro:'Oprește sunetul pe track-ul audio respectiv.',                                                                        win:'M (pe track)',    mac:'M (pe track)'},
+  {cat:'Track-uri', cmd:'Solo Track',               ro:'Redă doar acel track audio, silențindu-le pe toate celelalte.',                                                       win:'S (pe track)',    mac:'S (pe track)'},
+  {cat:'Track-uri', cmd:'Lock/Unlock Track',        ro:'Blochează track-ul pentru a preveni editarea accidentală.',                                                           win:'L (pe track)',    mac:'L (pe track)', unverified:true},
+  // MARKER-E
+  {cat:'Marker-e', cmd:'Add Marker',                ro:'Adaugă un marker (semn) la poziția curentă a cursorului de timp.',                                                    win:'M',              mac:'M'},
+  {cat:'Marker-e', cmd:'Go to Next Marker',         ro:'Sare la marker-ul următor.',                                                                                          win:'Shift+M',        mac:'Shift+M'},
+  {cat:'Marker-e', cmd:'Go to Previous Marker',     ro:'Sare la marker-ul anterior.',                                                                                         win:'Ctrl+Shift+M',   mac:'Cmd+Shift+M'},
+  {cat:'Marker-e', cmd:'Clear Selected Marker',     ro:'Șterge marker-ul selectat.',                                                                                          win:'Ctrl+Alt+M',     mac:'Cmd+Opt+M'},
+  {cat:'Marker-e', cmd:'Clear All Markers',         ro:'Șterge toți marker-ii de pe timeline.',                                                                               win:'Ctrl+Alt+Shift+M', mac:'Cmd+Opt+Shift+M'},
+  // EXPORT & FIȘIERE
+  {cat:'Export', cmd:'Export Media',                ro:'Deschide fereastra de export pentru rendarea secvenței.',                                                             win:'Ctrl+M',         mac:'Cmd+M'},
+  {cat:'Export', cmd:'Send to Media Encoder',       ro:'Trimite la Adobe Media Encoder pentru render în fundal.',                                                             win:'Ctrl+Alt+M',     mac:'Cmd+Opt+M'},
+  {cat:'Fișiere', cmd:'New Project',                ro:'Creează un proiect nou Premiere Pro.',                                                                                win:'Ctrl+Alt+N',     mac:'Cmd+Opt+N'},
+  {cat:'Fișiere', cmd:'Open Project',               ro:'Deschide un proiect existent.',                                                                                       win:'Ctrl+O',         mac:'Cmd+O'},
+  {cat:'Fișiere', cmd:'Save',                       ro:'Salvează proiectul curent.',                                                                                          win:'Ctrl+S',         mac:'Cmd+S'},
+  {cat:'Fișiere', cmd:'Save As',                    ro:'Salvează proiectul cu alt nume sau locație.',                                                                         win:'Ctrl+Shift+S',   mac:'Cmd+Shift+S'},
+  {cat:'Fișiere', cmd:'Import',                     ro:'Importă fișiere media (video, audio, imagine) în proiect.',                                                           win:'Ctrl+I',         mac:'Cmd+I'},
+  {cat:'Fișiere', cmd:'New Sequence',               ro:'Creează o secvență nouă în proiect.',                                                                                 win:'Ctrl+N',         mac:'Cmd+N'},
+];
+
+/* ============================================================
+   BUILD MASTER ARRAY
+   ============================================================ */
+let allSC = [];
+let _id = 0;
+[['photoshop',PS],['lightroom',LR],['premiere',PR]].forEach(([app,arr]) => {
+  arr.forEach(s => allSC.push({...s, app, id:_id++, fav:false}));
+});
+
+/* ============================================================
+   APP STATE
+   ============================================================ */
+const S = {
+  page:'shortcuts', app:'all', platform:'both',
+  search:'', cats:[],
+  favs: new Set(),
+  // Flashcards
+  fcDeck:[], fcKnew:[], fcDontKnow:[],
+  // Quiz
+  quizQs:[], quizIdx:0, quizScore:0, quizAns:[]
+};
+
+/* ============================================================
+   LOCALSTORAGE
+   ============================================================ */
+function saveState(){
+  try{localStorage.setItem('adobe_sc',JSON.stringify({
+    platform:S.platform, app:S.app,
+    favs:[...S.favs],
+    fcDeck:S.fcDeck, fcKnew:S.fcKnew, fcDontKnow:S.fcDontKnow
+  }));}catch(e){}
+}
+function loadState(){
+  try{
+    const r=localStorage.getItem('adobe_sc');
+    if(!r)return;
+    const d=JSON.parse(r);
+    if(d.platform)S.platform=d.platform;
+    if(d.app)S.app=d.app;
+    if(d.favs){S.favs=new Set(d.favs);allSC.forEach(s=>s.fav=S.favs.has(s.id));}
+    if(d.fcDeck)S.fcDeck=d.fcDeck;
+    if(d.fcKnew)S.fcKnew=d.fcKnew;
+    if(d.fcDontKnow)S.fcDontKnow=d.fcDontKnow;
+  }catch(e){}
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+/* Render keycaps — transforms "Ctrl+Shift+Z" into styled key spans */
+function renderKeys(str){
+  if(!str||str==='—')return'<span style="color:var(--text3)">—</span>';
+  // Multiple shortcuts separated by spaces (e.g. "Ctrl+C Ctrl+V")
+  return str.split(/\s{2,}|(?<=\))\s+(?=[A-Z])/).map(part=>{
+    const keys = part.split('+');
+    return keys.map(k=>`<span class="key">${esc(k.trim())}</span>`).join('<span class="key-plus">+</span>');
+  }).join('<span class="key-plus" style="padding:0 4px;font-size:0.75rem">|</span>');
+}
+
+function appBadge(app){
+  const m={photoshop:['ps','Photoshop'],lightroom:['lr','Lightroom'],premiere:['pr','Premiere']};
+  const[c,l]=m[app]||['ps',app];
+  return`<span class="app-badge ${c}">${l}</span>`;
+}
+
+/* ============================================================
+   FILTER
+   ============================================================ */
+function filtered(){
+  const q=S.search.toLowerCase().trim();
+  return allSC.filter(s=>{
+    if(S.app!=='all'&&s.app!==S.app)return false;
+    if(S.cats.length>0&&!S.cats.includes(s.cat))return false;
+    if(q){
+      const h=[s.cmd,s.cat,s.ro,s.win,s.mac].join(' ').toLowerCase();
+      if(!h.includes(q))return false;
+    }
+    return true;
+  });
+}
+function getCats(){
+  const src=S.app==='all'?allSC:allSC.filter(s=>s.app===S.app);
+  const m={};
+  src.forEach(s=>{m[s.cat]=(m[s.cat]||0)+1});
+  return m;
+}
+
+/* ============================================================
+   RENDER LIST
+   ============================================================ */
+function renderList(){
+  const list=filtered();
+  const body=document.getElementById('shortcuts-body');
+  const empty=document.getElementById('empty-sc');
+  const cnt=document.getElementById('results-count');
+  const clr=document.getElementById('btn-clear');
+
+  // Column visibility
+  const showWin=S.platform!=='mac';
+  const showMac=S.platform!=='win';
+  document.getElementById('th-win').style.display=showWin?'':'none';
+  document.getElementById('th-mac').style.display=showMac?'':'none';
+
+  cnt.innerHTML=`<strong>${list.length}</strong> scurtături afișate`;
+  clr.style.display=(S.search||S.cats.length)?'':'none';
+
+  if(!list.length){body.innerHTML='';empty.style.display='';return;}
+  empty.style.display='none';
+
+  body.innerHTML=list.map(s=>{
+    const uv=s.unverified?'<span class="unverified">De verificat</span>':'';
+    const fv=S.favs.has(s.id);
+    return`<tr>
+      <td>${appBadge(s.app)}</td>
+      <td class="col-cat"><span class="cat-chip">${esc(s.cat)}</span></td>
+      <td><span class="cmd-name">${esc(s.cmd)}${uv}</span><span class="cmd-explain">${esc(s.ro)}</span></td>
+      ${showWin?`<td><div class="keys">${renderKeys(s.win)}</div></td>`:''}
+      ${showMac?`<td><div class="keys">${renderKeys(s.mac)}</div></td>`:''}
+      <td><button class="fav-btn${fv?' active':''}" onclick="toggleFav(${s.id})"
+        aria-label="${fv?'Elimină din':'Adaugă la'} favorite ${esc(s.cmd)}">${fv?'⭐':'☆'}</button></td>
+    </tr>`;
+  }).join('');
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+function renderSidebar(){
+  const cats=getCats();
+  const total=Object.values(cats).reduce((a,b)=>a+b,0);
+  let h=`<button class="cat-btn${S.cats.length===0?' active':''}" onclick="setCat(null)">
+    <span>Toate</span><span class="cat-count">${total}</span></button>`;
+  Object.entries(cats).sort((a,b)=>a[0].localeCompare(b[0],'ro')).forEach(([c,n])=>{
+    const a=S.cats.includes(c);
+    h+=`<button class="cat-btn${a?' active':''}" onclick="setCat(${JSON.stringify(c)})">
+      <span>${esc(c)}</span><span class="cat-count">${n}</span></button>`;
+  });
+  document.getElementById('cat-list').innerHTML=h;
+}
+
+function setCat(cat){
+  if(cat===null){S.cats=[];}
+  else{const i=S.cats.indexOf(cat);if(i===-1)S.cats.push(cat);else S.cats.splice(i,1);}
+  renderSidebar();renderList();
+}
+
+function clearFilters(){
+  S.search='';S.cats=[];
+  document.getElementById('search-input').value='';
+  renderSidebar();renderList();
+}
+
+/* ============================================================
+   FAVORITES
+   ============================================================ */
+function toggleFav(id){
+  if(S.favs.has(id))S.favs.delete(id);else S.favs.add(id);
+  allSC.forEach(s=>s.fav=S.favs.has(s.id));
+  renderList();
+  if(document.getElementById('page-favs').classList.contains('active'))renderFavs();
+  saveState();
+}
+function clearFavs(){
+  if(!confirm('Ștergi toate favoritele?'))return;
+  S.favs.clear();allSC.forEach(s=>s.fav=false);
+  renderList();renderFavs();saveState();
+}
+function renderFavs(){
+  const list=allSC.filter(s=>S.favs.has(s.id));
+  const c=document.getElementById('favs-content');
+  const cb=document.getElementById('btn-clear-favs');
+  cb.style.display=list.length?'':'none';
+  if(!list.length){
+    c.innerHTML='<div class="favs-empty"><div class="icon">⭐</div><p>Nicio scurtătură favorită.<br>Apasă ☆ lângă o scurtătură pentru a o salva.</p></div>';return;
+  }
+  const sw=S.platform!=='mac',sm=S.platform!=='win';
+  c.innerHTML=`<div style="overflow-x:auto"><table class="shortcuts-table">
+    <thead><tr><th>App</th><th class="col-cat">Categorie</th><th>Comandă</th>
+    ${sw?'<th>Windows</th>':''}${sm?'<th>macOS</th>':''}
+    <th></th></tr></thead>
+    <tbody>${list.map(s=>`<tr>
+      <td>${appBadge(s.app)}</td>
+      <td class="col-cat"><span class="cat-chip">${esc(s.cat)}</span></td>
+      <td><span class="cmd-name">${esc(s.cmd)}</span><span class="cmd-explain">${esc(s.ro)}</span></td>
+      ${sw?`<td><div class="keys">${renderKeys(s.win)}</div></td>`:''}
+      ${sm?`<td><div class="keys">${renderKeys(s.mac)}</div></td>`:''}
+      <td><button class="fav-btn active" onclick="toggleFav(${s.id})" aria-label="Elimină din favorite">⭐</button></td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ============================================================
+   FLASHCARDS
+   ============================================================ */
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+function resetFC(){
+  S.fcDeck=shuffle(filtered()).map(s=>s.id);
+  S.fcKnew=[];S.fcDontKnow=[];
+  document.getElementById('fc-active').style.display='';
+  document.getElementById('fc-done').style.display='none';
+  document.getElementById('flashcard').classList.remove('flipped');
+  renderFC();saveState();
+}
+
+function renderFlashcards(){
+  if(!S.fcDeck.length)resetFC();else renderFC();
+}
+
+function renderFC(){
+  const pending=S.fcDeck.filter(id=>!S.fcKnew.includes(id)&&!S.fcDontKnow.includes(id));
+  const total=S.fcDeck.length;
+  const done=S.fcKnew.length+S.fcDontKnow.length;
+
+  document.getElementById('fc-knew').textContent=`${S.fcKnew.length} știam`;
+  document.getElementById('fc-dontknow').textContent=`${S.fcDontKnow.length} nu știam`;
+  document.getElementById('fc-rem').textContent=`${pending.length} rămase`;
+  document.getElementById('fc-pfill').style.width=total?`${(done/total)*100}%`:'0%';
+
+  if(!pending.length){
+    document.getElementById('fc-active').style.display='none';
+    document.getElementById('fc-done').style.display='';
+    const pct=total?Math.round((S.fcKnew.length/total)*100):0;
+    document.getElementById('fc-final').textContent=`${pct}%`;
+    return;
+  }
+
+  const idx=done%pending.length;
+  const sc=allSC.find(s=>s.id===pending[idx]);
+  if(!sc)return;
+
+  document.getElementById('fc-front-badge').innerHTML=appBadge(sc.app);
+  document.getElementById('fc-front-cmd').textContent=sc.cmd;
+  document.getElementById('fc-front-cat').textContent=sc.cat;
+  document.getElementById('fc-back-badge').innerHTML=appBadge(sc.app);
+  document.getElementById('fc-back-explain').textContent=sc.ro;
+
+  const plat=S.platform;
+  let kh='';
+  if(plat!=='mac')kh+=`<div class="keys-row-labeled"><span class="keys-label-sm">Win:</span><div class="keys">${renderKeys(sc.win)}</div></div>`;
+  if(plat!=='win')kh+=`<div class="keys-row-labeled"><span class="keys-label-sm">Mac:</span><div class="keys">${renderKeys(sc.mac)}</div></div>`;
+  document.getElementById('fc-back-keys').innerHTML=kh;
+
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function flipCard(){document.getElementById('flashcard').classList.toggle('flipped')}
+
+function fcAnswer(knew){
+  const pending=S.fcDeck.filter(id=>!S.fcKnew.includes(id)&&!S.fcDontKnow.includes(id));
+  if(!pending.length)return;
+  const idx=(S.fcKnew.length+S.fcDontKnow.length)%pending.length;
+  const id=pending[idx];
+  if(knew)S.fcKnew.push(id);else S.fcDontKnow.push(id);
+  renderFC();saveState();
+}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+function startQuiz(){
+  const src=shuffle(filtered()).slice(0,15);
+  if(!src.length){alert('Nu sunt suficiente scurtături cu filtrele aplicate.');return;}
+  S.quizQs=src.map(sc=>{
+    const correct=S.platform==='mac'?sc.mac:sc.win;
+    const wrongs=shuffle(allSC.filter(s=>s.id!==sc.id)).slice(0,3)
+      .map(s=>S.platform==='mac'?s.mac:s.win);
+    const opts=shuffle([...wrongs,correct]);
+    return{sc,correct,opts,ci:opts.indexOf(correct)};
+  });
+  S.quizIdx=0;S.quizScore=0;S.quizAns=[];
+  document.getElementById('quiz-start').style.display='none';
+  document.getElementById('quiz-active').style.display='';
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-result').style.display='none';
+  renderQuiz();
+}
+
+function renderQuiz(){
+  const q=S.quizQs[S.quizIdx];
+  const total=S.quizQs.length;
+  document.getElementById('q-num').textContent=S.quizIdx+1;
+  document.getElementById('q-score').textContent=S.quizScore;
+  document.getElementById('quiz-bfill').style.width=`${(S.quizIdx/total)*100}%`;
+  document.getElementById('q-app-badge').innerHTML=appBadge(q.sc.app);
+  document.getElementById('q-cat-lbl').textContent=q.sc.cat;
+  document.getElementById('q-text').textContent=`Care este scurtătura pentru „${q.sc.cmd}"?`;
+  const letters=['A','B','C','D'];
+  document.getElementById('q-opts').innerHTML=q.opts.map((o,i)=>
+    `<button class="quiz-opt" onclick="answerQ(${i})" aria-label="Varianta ${letters[i]}: ${esc(o)}">
+      <span class="opt-letter">${letters[i]}</span>
+      <span class="keys" style="flex:1">${renderKeys(o)}</span>
+    </button>`
+  ).join('');
+  document.getElementById('q-fb').className='quiz-feedback';
+  document.getElementById('q-fb').innerHTML='';
+  document.getElementById('quiz-next').classList.remove('show');
+}
+
+function answerQ(ch){
+  const q=S.quizQs[S.quizIdx];
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+  const ok=ch===q.ci;
+  document.querySelectorAll('.quiz-opt')[q.ci].classList.add('correct');
+  if(!ok)document.querySelectorAll('.quiz-opt')[ch].classList.add('wrong');
+  if(ok)S.quizScore++;
+  document.getElementById('q-score').textContent=S.quizScore;
+  const fb=document.getElementById('q-fb');
+  fb.innerHTML=ok
+    ?`✓ Corect! Scurtătura pentru „${esc(q.sc.cmd)}" este: <strong>${esc(q.correct)}</strong>.`
+    :`✗ Greșit. Corect: <strong>${esc(q.correct)}</strong> — ${esc(q.sc.ro)}`;
+  fb.className='quiz-feedback show '+(ok?'ok':'bad');
+  S.quizAns.push({q,ch,ok});
+  const nb=document.getElementById('quiz-next');
+  nb.textContent=S.quizIdx<S.quizQs.length-1?'Următoarea →':'Rezultat final 🏆';
+  nb.classList.add('show');
+}
+
+function nextQ(){
+  S.quizIdx++;
+  if(S.quizIdx>=S.quizQs.length){showResult();}else renderQuiz();
+}
+
+function showResult(){
+  document.getElementById('quiz-active').style.display='none';
+  const rez=document.getElementById('quiz-result');
+  rez.style.display='block';setTimeout(()=>rez.classList.add('show'),10);
+  const total=S.quizQs.length,score=S.quizScore;
+  const pct=Math.round((score/total)*100);
+  const sc=document.getElementById('qr-score');
+  sc.textContent=`${score}/${total}`;
+  sc.style.color=pct>=70?'var(--green)':pct>=50?'var(--orange)':'var(--red)';
+  const msgs=[[90,'🏆 Excepțional! Ești expert în scurtături Adobe!'],[70,'🎉 Bravo! Mai exersează câteva comenzi.'],[50,'👍 Decent, dar ai nevoie de practică.'],[0,'📚 Recitește secțiunea și încearcă din nou.']];
+  document.getElementById('qr-sub').textContent=msgs.find(([t])=>pct>=t)[1];
+  document.getElementById('quiz-ans').innerHTML=`<h3>Detalii răspunsuri:</h3>`+
+    S.quizAns.map(({q,ok})=>`<div class="qa-item ${ok?'ok':'bad'}">
+      <div class="qa-q">${ok?'✓':'✗'} ${esc(q.sc.cmd)} <span style="font-size:0.78rem;color:var(--text3)">(${esc(q.sc.app)})</span></div>
+      <div class="qa-ans">Corect: <span>${esc(q.correct)}</span> — ${esc(q.sc.ro)}</div>
+    </div>`).join('');
+}
+
+/* ============================================================
+   PAGE NAVIGATION
+   ============================================================ */
+function navPage(page){
+  S.page=page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  if(page==='learn')renderFlashcards();
+  if(page==='favs')renderFavs();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded',()=>{
+  loadState();
+
+  // Search
+  document.getElementById('search-input').addEventListener('input',e=>{
+    S.search=e.target.value;renderSidebar();renderList();
+  });
+
+  // App tabs
+  document.querySelectorAll('.app-tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.app-tab').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');});
+      btn.classList.add('active');btn.setAttribute('aria-selected','true');
+      S.app=btn.dataset.app;S.cats=[];
+      renderSidebar();renderList();saveState();
+    });
+    btn.classList.toggle('active',btn.dataset.app===S.app);
+    btn.setAttribute('aria-selected',btn.dataset.app===S.app?'true':'false');
+  });
+
+  // Platform toggle
+  document.querySelectorAll('.plat-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.plat-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      S.platform=btn.dataset.plat;
+      renderList();
+      if(document.getElementById('page-favs').classList.contains('active'))renderFavs();
+      saveState();
+    });
+    btn.classList.toggle('active',btn.dataset.plat===S.platform);
+  });
+
+  // Nav buttons
+  document.querySelectorAll('.nav-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>navPage(btn.dataset.page));
+  });
+
+  // Keyboard flashcards
+  document.addEventListener('keydown',e=>{
+    if(!document.getElementById('page-learn').classList.contains('active'))return;
+    if(document.getElementById('fc-done').style.display!=='none')return;
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();flipCard();}
+    if(e.key==='ArrowRight'||e.key==='1')fcAnswer(true);
+    if(e.key==='ArrowLeft' ||e.key==='2')fcAnswer(false);
+  });
+
+  renderSidebar();
+  renderList();
+});
+</script>
+</body>
+</html>
